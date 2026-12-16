@@ -58,6 +58,8 @@ const ctx = {
   excludeRe: makeMatcher(config.exclude),
   requireCityInTitle: config.requireCityInTitle !== false,
   signalMatchers: makeSignalMatchers(config.signals),
+  requireKeywordInTitle: config.requireKeywordInTitle !== false,
+  eventRe: config.eventWords?.length ? makeMatcher(config.eventWords) : null,
   cutoffMs: now.getTime() - config.windowDays * 86400000,
 };
 // Google News searches, plus the outlets' own feeds where they publish one.

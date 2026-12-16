@@ -57,6 +57,12 @@ node digest.mjs        # builds docs/index.html
 4. **Section pages** (`sectionPages`, empty until you add some): reads an outlet's own "Uttar Pradesh" or city page. See below.
 5. **Google Trends** and, with a key, **YouTube**.
 
+## Keeping the noise out
+
+- **The headline has to say it.** A story is kept only if its headline contains an opening or discovery keyword (from `signals` in `config.json`). Google matches keywords anywhere in an article, so without this, crime and accident stories that merely mention a launch slip through. Set `requireKeywordInTitle` to `false` to loosen it.
+- **Crime, accidents and politics are blocked** by the `exclude` list (English and Hindi). Add any word that lets unwanted stories through. Take care with short Hindi words, since Hindi words match inside longer ones (`प्रदर्शन` would also block `प्रदर्शनी`, exhibitions).
+- **Fairs and festivals are discoveries,** not openings, even when the headline says "inaugurated". The words that decide this are under `eventWords`.
+
 ## One card per story
 
 The same story reported by several outlets is merged into one card. Two stories count as the same when they are in the same city, published within 72 hours of each other, and their headlines share the same rare words (brand names, people, numbers) rather than just the same template. The card keeps the outlet listed first under `cluster.preferredOutlets` and shows "also in …" for the others. Limit: it compares words, so the same story in a Hindi and an English headline is not merged.

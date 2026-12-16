@@ -13,6 +13,8 @@ const ctx = {
   excludeRe: makeMatcher(config.exclude),
   requireCityInTitle: true,
   signalMatchers: makeSignalMatchers(config.signals),
+  requireKeywordInTitle: true,
+  eventRe: makeMatcher(config.eventWords),
   cutoffMs: Date.parse("2026-12-01T00:00:00Z"),
 };
 
@@ -65,12 +67,14 @@ test("stories whose headline names no city are dropped; the headline city wins",
   assert.equal(out[1].city, "kanpur");
 });
 
-test("discoveries are never leads", () => {
+test("a discovery/event headline is never a lead, whichever search found it", () => {
   const q = { cityId: "agra", signal: "discoveries", lang: "en" };
   const xml = NEWS_XML.replace("Old story about a new store in Agra", "Food festival at new cafe street in Agra").replace("Mon, 01 Jun 2026", "Mon, 14 Dec 2026");
   const out = processFeed(parseItems(xml), q, ctx);
-  assert.ok(out.length > 0);
-  assert.ok(out.every((i) => i.lead === false));
+  const festival = out.find((i) => /Food festival/.test(i.title));
+  assert.ok(festival);
+  assert.equal(festival.signal, "discoveries");
+  assert.equal(festival.lead, false);
 });
 
 test("sector matching: word boundaries and Hindi", () => {
@@ -208,4 +212,36 @@ test("every city-specific outlet feed points at a known city; Amar Ujala covers 
   const au = config.directFeeds.filter((f) => f.source === "Amar Ujala" && f.city);
   assert.equal(new Set(au.map((f) => f.city)).size, config.cities.length);
   assert.equal(buildDirectQueries(config).find((q) => q.label === "Amar Ujala Lucknow").sourceLabel, "Amar Ujala");
+});
+
+test("headline must say opening/discovery; crime, accident and politics are dropped (real examples)", () => {
+  const q = { cityId: "banaras", signal: "openings", lang: "hi" };
+  const t = (title) => `<item><title>${title} - Amar Ujala</title><link>https://a/${encodeURIComponent(title)}</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Amar Ujala</source></item>`;
+  const bad = [
+    "सपा का आरोप: वाराणसी में रद्दी में बिक रहे SIR गणना फॉर्म, ‘ईसीआई स्कैम एक्सपोज’ वेबसाइट भी की लॉन्च",
+    "वाराणसी: थार ने बाइक को टक्कर मारने के बाद स्कूटी सवार को भी रौंदा, पुलिस ने पीछा कर पकड़ा; तीन की हालत गंभीर",
+    "वाराणसी: गंगा घाट की सीढ़ियों के किनारे मिली नवजात की लाश, कुत्तों ने नोचा",
+    "वाराणसी में BHU के छात्रों ने थाईलैंड की दिवंगत महारानी सिरिकित को दी भावभीनी श्रद्धांजलि",
+    "वाराणसी से मुरादाबाद तक 12 मंडलों में पहुंची तेजस्विनी: 2350 से अधिक महिलाएं सम्मानित",
+    "Man shot dead outside new showroom in Varanasi",
+    "Varanasi: biker killed in crash near new mall opening",
+  ];
+  const xml = `<rss><channel>${bad.map(t).join("")}</channel></rss>`;
+  assert.deepEqual(processFeed(parseItems(xml), q, ctx).map((i) => i.title), []);
+});
+
+test("fairs and exhibitions count as discoveries, and food courts or crash courses are not blocked", () => {
+  const q = { cityId: "banaras", signal: "openings", lang: "hi" };
+  const xml = `<rss><channel>
+<item><title>बनारस ट्रेड फेयर का उद्घाटन हुआ: चौकाघाट में हस्तशिल्प मेला - Dainik Bhaskar</title><link>https://a/1</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Dainik Bhaskar</source></item>
+<item><title>Varanasi: new food court opens at mall - TOI</title><link>https://a/2</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">TOI</source></item>
+<item><title>Varanasi institute launches new crash course coaching centre - TOI</title><link>https://a/3</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">TOI</source></item>
+<item><title>वाराणसी में प्रदर्शनी का शुभारंभ - Jagran</title><link>https://a/4</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Jagran</source></item>
+</channel></rss>`;
+  const out = processFeed(parseItems(xml), q, ctx);
+  assert.equal(out.length, 4);
+  assert.equal(out[0].signal, "discoveries", "trade fair is an event");
+  assert.equal(out[1].signal, "openings");
+  assert.equal(out[2].signal, "openings");
+  assert.equal(out[3].signal, "discoveries");
 });
