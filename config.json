@@ -1,0 +1,44 @@
+{
+  "windowDays": 7,
+  "languages": ["en", "hi"],
+  "cities": [
+    { "id": "lucknow", "name": "Lucknow", "en": ["Lucknow"], "hi": ["लखनऊ"] },
+    { "id": "kanpur", "name": "Kanpur", "en": ["Kanpur"], "hi": ["कानपुर"] },
+    { "id": "banaras", "name": "Banaras", "en": ["Varanasi", "Banaras"], "hi": ["वाराणसी", "बनारस"] },
+    { "id": "prayagraj", "name": "Prayagraj", "en": ["Prayagraj", "Allahabad"], "hi": ["प्रयागराज"] },
+    { "id": "agra", "name": "Agra", "en": ["Agra"], "hi": ["आगरा"] },
+    { "id": "up", "name": "Uttar Pradesh", "en": ["Uttar Pradesh"], "hi": ["उत्तर प्रदेश"] }
+  ],
+  "signals": {
+    "openings": {
+      "label": "New openings",
+      "en": ["new store", "showroom", "outlet", "grand opening", "flagship store", "new restaurant", "new cafe", "opens", "inaugurates", "launches"],
+      "hi": ["उद्घाटन", "शुभारंभ", "नया शोरूम", "नया आउटलेट", "नया रेस्टोरेंट", "लॉन्च"]
+    },
+    "discoveries": {
+      "label": "Discoveries & events",
+      "en": ["food festival", "heritage walk", "new park", "hidden gem", "pop-up", "exhibition", "street food", "food trail", "cultural fest", "mela", "tourist spot"],
+      "hi": ["महोत्सव", "मेला", "फूड फेस्टिवल", "नया पार्क", "प्रदर्शनी", "हेरिटेज वॉक", "पर्यटन स्थल"]
+    }
+  },
+  "sectors": [
+    { "name": "Jewellery", "words": ["jewellery", "jewelry", "jeweller", "jewellers", "diamond", "gold", "ज्वेलर्स", "ज्वेलरी", "आभूषण", "हीरे"] },
+    { "name": "Automobile", "words": ["dealership", "motorcycle", "scooter", "electric vehicle", "ev", "maruti", "hyundai", "tata motors", "mahindra", "toyota", "honda", "royal enfield", "बाइक", "डीलरशिप", "इलेक्ट्रिक वाहन"] },
+    { "name": "Real estate", "words": ["real estate", "township", "apartment", "housing", "residential", "plot", "builder", "developer", "realty", "टाउनशिप", "अपार्टमेंट", "प्लॉट", "बिल्डर", "रियल एस्टेट"] },
+    { "name": "Food & Cafe", "words": ["cafe", "restaurant", "food", "bakery", "dhaba", "biryani", "kebab", "chai", "sweets", "eatery", "brewery", "pizza", "burger", "कैफे", "रेस्टोरेंट", "रेस्तरां", "फूड", "ढाबा", "बिरयानी", "मिठाई", "बेकरी"] },
+    { "name": "Hospitality", "words": ["hotel", "resort", "homestay", "banquet", "hostel", "होटल", "रिसॉर्ट", "बैंक्वेट"] },
+    { "name": "Health & Wellness", "words": ["hospital", "clinic", "diagnostic", "dental", "gym", "salon", "spa", "wellness", "pharmacy", "fitness", "अस्पताल", "क्लिनिक", "जिम", "सैलून", "स्पा"] },
+    { "name": "Education", "words": ["school", "college", "university", "coaching", "institute", "campus", "academy", "स्कूल", "कॉलेज", "विश्वविद्यालय", "कोचिंग", "संस्थान"] },
+    { "name": "Electronics & Tech", "words": ["electronics", "mobile", "smartphone", "laptop", "appliance", "इलेक्ट्रॉनिक्स", "मोबाइल"] },
+    { "name": "Retail & Fashion", "words": ["store", "showroom", "boutique", "fashion", "apparel", "clothing", "mall", "supermarket", "lifestyle", "footwear", "shoes", "शोरूम", "स्टोर", "बुटीक", "मॉल", "फैशन"] }
+  ],
+  "exclude": ["arrested", "murder*", "killed", "dies", "dead", "death", "rape*", "accident", "robbery", "loot*", "FIR", "bypoll", "election*", "गिरफ्तार", "हत्या", "मौत", "हादसा", "दुष्कर्म", "लूट", "चुनाव"],
+  "trends": [
+    { "geo": "IN-UP", "label": "Uttar Pradesh" },
+    { "geo": "IN", "label": "India" }
+  ],
+  "youtube": {
+    "maxResultsPerQuery": 6,
+    "queries": ["{city} vlog", "{city} food", "{city} new cafe opening"]
+  }
+}

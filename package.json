@@ -1,0 +1,12 @@
+{
+  "name": "city-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily digest of new openings, discoveries and trends for UP cities, for The Company of Stories",
+  "scripts": {
+    "digest": "node digest.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

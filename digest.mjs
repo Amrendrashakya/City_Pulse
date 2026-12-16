@@ -1,0 +1,136 @@
+// Daily digest: fetch city news, trends and (optionally) YouTube, tag it, and
+// write docs/index.html. Run: node digest.mjs
+// Optional env: YOUTUBE_API_KEY
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { fetchText, parseItems, parseTrends, sleep } from "./lib/rss.mjs";
+import { compileCities, compileSectors, makeMatcher } from "./lib/classify.mjs";
+import { applyArchive, buildQueries, dedupe, processFeed } from "./lib/pipeline.mjs";
+import { fetchYouTube } from "./lib/youtube.mjs";
+import { renderHtml } from "./lib/render.mjs";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const config = JSON.parse(await readFile(path.join(root, "config.json"), "utf8"));
+const archivePath = path.join(root, "data", "archive.json");
+const outDir = path.join(root, "docs");
+
+async function pool(list, size, fn) {
+  const out = new Array(list.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (next < list.length) {
+        const i = next++;
+        out[i] = await fn(list[i]);
+        await sleep(250); // be gentle with Google
+      }
+    }),
+  );
+  return out;
+}
+
+const now = new Date();
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+const generatedLabel = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  dateStyle: "medium",
+  timeStyle: "short",
+}).format(now);
+
+// --- 1. News searches --------------------------------------------------------
+const ctx = {
+  cities: compileCities(config.cities),
+  sectors: compileSectors(config.sectors),
+  excludeRe: makeMatcher(config.exclude),
+  cutoffMs: now.getTime() - config.windowDays * 86400000,
+};
+const queries = buildQueries(config);
+const failed = [];
+
+const results = await pool(queries, 4, async (q) => {
+  try {
+    return processFeed(parseItems(await fetchText(q.url)), q, ctx);
+  } catch (err) {
+    failed.push(`${q.label} (${err.message})`);
+    return [];
+  }
+});
+
+const feedsOk = queries.length - failed.length;
+if (feedsOk === 0) {
+  console.error("Every news search failed; not overwriting the existing page.");
+  console.error(failed.slice(0, 3).join("\n"));
+  process.exit(1);
+}
+const items = dedupe(results.flat());
+
+// --- 2. Google Trends (best effort) ------------------------------------------
+const trends = [];
+const trendErrors = [];
+const seenTrend = new Set();
+for (const t of config.trends) {
+  try {
+    const xml = await fetchText(`https://trends.google.com/trending/rss?geo=${encodeURIComponent(t.geo)}`, { retries: 1 });
+    for (const row of parseTrends(xml)) {
+      const key = row.query.toLowerCase();
+      if (seenTrend.has(key)) continue; // statewide terms win over national ones
+      seenTrend.add(key);
+      trends.push({ ...row, geoLabel: t.label });
+    }
+  } catch (err) {
+    trendErrors.push(`${t.label}: ${err.message}`);
+  }
+}
+
+// --- 3. YouTube (only if a key is set) ---------------------------------------
+const ytKey = process.env.YOUTUBE_API_KEY?.trim();
+let youtube = [];
+if (ytKey) {
+  const yt = await fetchYouTube(config, ytKey, config.windowDays);
+  youtube = yt.videos;
+  for (const e of yt.errors.slice(0, 3)) console.warn("YouTube:", e);
+}
+
+// --- 4. New-since-yesterday flags --------------------------------------------
+let archive = { ids: {} };
+try {
+  archive = JSON.parse(await readFile(archivePath, "utf8"));
+} catch {
+  /* first run */
+}
+const { archive: nextArchive, isFirstRun } = applyArchive(items, archive, today);
+
+// --- 5. Write output ---------------------------------------------------------
+const data = {
+  generatedAt: now.toISOString(),
+  generatedLabel,
+  generatedDay: today,
+  windowDays: config.windowDays,
+  isFirstRun,
+  cities: config.cities.map((c) => ({ id: c.id, name: c.name })),
+  sectors: config.sectors.map((s) => s.name),
+  items,
+  trends,
+  youtube,
+  status: {
+    feedsOk,
+    feedsTotal: queries.length,
+    failed,
+    youtubeEnabled: Boolean(ytKey),
+    trendsError: trendErrors.join("; "),
+  },
+};
+
+await mkdir(outDir, { recursive: true });
+await mkdir(path.dirname(archivePath), { recursive: true });
+await writeFile(path.join(outDir, "index.html"), await renderHtml(data));
+await writeFile(path.join(outDir, "data.json"), JSON.stringify(data, null, 1));
+await writeFile(archivePath, JSON.stringify(nextArchive));
+
+const leads = items.filter((i) => i.lead).length;
+console.log(
+  `${items.length} stories (${leads} leads), ${trends.length} trending searches, ` +
+    `${youtube.length} videos. ${feedsOk}/${queries.length} searches ok. -> docs/index.html`,
+);
