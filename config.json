@@ -2,13 +2,23 @@
   "windowDays": 7,
   "languages": ["en", "hi"],
   "cities": [
-    { "id": "lucknow", "name": "Lucknow", "en": ["Lucknow"], "hi": ["लखनऊ"] },
-    { "id": "kanpur", "name": "Kanpur", "en": ["Kanpur"], "hi": ["कानपुर"] },
-    { "id": "banaras", "name": "Banaras", "en": ["Varanasi", "Banaras"], "hi": ["वाराणसी", "बनारस"] },
-    { "id": "prayagraj", "name": "Prayagraj", "en": ["Prayagraj", "Allahabad"], "hi": ["प्रयागराज"] },
-    { "id": "agra", "name": "Agra", "en": ["Agra"], "hi": ["आगरा"] },
-    { "id": "up", "name": "Uttar Pradesh", "en": ["Uttar Pradesh"], "hi": ["उत्तर प्रदेश"] }
+    { "id": "lucknow", "name": "Lucknow", "tier": "core", "en": ["Lucknow"], "hi": ["लखनऊ"] },
+    { "id": "kanpur", "name": "Kanpur", "tier": "core", "en": ["Kanpur"], "hi": ["कानपुर"] },
+    { "id": "banaras", "name": "Banaras", "tier": "core", "en": ["Varanasi", "Banaras"], "hi": ["वाराणसी", "बनारस"] },
+    { "id": "prayagraj", "name": "Prayagraj", "tier": "core", "en": ["Prayagraj", "Allahabad"], "hi": ["प्रयागराज"] },
+    { "id": "agra", "name": "Agra", "tier": "core", "en": ["Agra"], "hi": ["आगरा"] },
+    { "id": "gorakhpur", "name": "Gorakhpur", "tier": "more", "en": ["Gorakhpur"], "hi": ["गोरखपुर"] },
+    { "id": "noida", "name": "Noida", "tier": "more", "en": ["Noida", "Greater Noida"], "hi": ["नोएडा"] },
+    { "id": "ghaziabad", "name": "Ghaziabad", "tier": "more", "en": ["Ghaziabad"], "hi": ["गाजियाबाद"] },
+    { "id": "meerut", "name": "Meerut", "tier": "more", "en": ["Meerut"], "hi": ["मेरठ"] },
+    { "id": "bareilly", "name": "Bareilly", "tier": "more", "en": ["Bareilly"], "hi": ["बरेली"] },
+    { "id": "aligarh", "name": "Aligarh", "tier": "more", "en": ["Aligarh"], "hi": ["अलीगढ़", "अलीगढ"] },
+    { "id": "mathura", "name": "Mathura", "tier": "more", "en": ["Mathura", "Vrindavan"], "hi": ["मथुरा", "वृंदावन"] },
+    { "id": "ayodhya", "name": "Ayodhya", "tier": "more", "en": ["Ayodhya"], "hi": ["अयोध्या"] },
+    { "id": "jhansi", "name": "Jhansi", "tier": "more", "en": ["Jhansi"], "hi": ["झांसी"] },
+    { "id": "moradabad", "name": "Moradabad", "tier": "more", "en": ["Moradabad"], "hi": ["मुरादाबाद"] }
   ],
+  "requireCityInTitle": true,
   "signals": {
     "openings": {
       "label": "New openings",
