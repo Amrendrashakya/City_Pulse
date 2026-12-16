@@ -1,7 +1,8 @@
 # City Pulse
 
 A daily page for The Company of Stories that gathers, for Lucknow, Kanpur,
-Banaras, Prayagraj, Agra and Uttar Pradesh as a whole:
+Banaras, Prayagraj and Agra (plus Gorakhpur, Noida, Ghaziabad, Meerut, Bareilly,
+Aligarh, Mathura, Ayodhya, Jhansi and Moradabad):
 
 - **New openings** — stores, showrooms, cafes, restaurants, malls (English and Hindi news)
 - **Discoveries & events** — festivals, food trails, new parks, exhibitions
@@ -31,7 +32,8 @@ The default settings use about 1,800 of the free 10,000 daily units.
 
 Everything lives in `config.json`:
 
-- **Add a city or district** — copy a block under `cities` (English and Hindi spellings).
+- **Add a city or district** — copy a line under `cities` (English and Hindi spellings). Use `"tier": "core"` for your main cities (always shown, YouTube tracked) or `"more"` (shown only when it has stories).
+- **City accuracy** — a story is kept only if its headline names a city, and is filed under the first city named. Google matches a city anywhere in an article, so this stops a Gorakhpur story from showing up under Kanpur. Set `requireCityInTitle` to `false` if you would rather see more stories, at the cost of some wrong-city ones.
 - **Change what counts as an opening or discovery** — edit the keyword lists under `signals`.
 - **Change sector tags** — edit `sectors` (first match wins, so put specific ones first).
 - **Hide topics** — add words to `exclude` (crime and elections are already hidden).

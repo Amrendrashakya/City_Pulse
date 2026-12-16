@@ -44,6 +44,7 @@ const ctx = {
   cities: compileCities(config.cities),
   sectors: compileSectors(config.sectors),
   excludeRe: makeMatcher(config.exclude),
+  requireCityInTitle: config.requireCityInTitle !== false,
   cutoffMs: now.getTime() - config.windowDays * 86400000,
 };
 const queries = buildQueries(config);
@@ -109,7 +110,7 @@ const data = {
   generatedDay: today,
   windowDays: config.windowDays,
   isFirstRun,
-  cities: config.cities.map((c) => ({ id: c.id, name: c.name })),
+  cities: config.cities.map((c) => ({ id: c.id, name: c.name, tier: c.tier || "core" })),
   sectors: config.sectors.map((s) => s.name),
   items,
   trends,
