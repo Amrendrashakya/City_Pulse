@@ -11,6 +11,7 @@ const ctx = {
   cities: compileCities(config.cities),
   sectors: compileSectors(config.sectors),
   excludeRe: makeMatcher(config.exclude),
+  requireCityInTitle: true,
   cutoffMs: Date.parse("2026-12-01T00:00:00Z"),
 };
 
@@ -50,6 +51,19 @@ test("processFeed tags city, sector and leads; drops noise and old items", () =>
   assert.equal(jewel.lead, true);
 });
 
+test("stories whose headline names no city are dropped; the headline city wins", () => {
+  const q = { cityId: "kanpur", signal: "discoveries", lang: "hi" };
+  const xml = `<rss><channel>
+<item><title>Annual mela draws huge crowds - Amar Ujala</title><link>https://n/1</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Amar Ujala</source></item>
+<item><title>Gorakhpur mela: wrestlers from Kanpur compete - Dainik Bhaskar</title><link>https://n/2</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Dainik Bhaskar</source></item>
+<item><title>कानपुर में फूड फेस्टिवल शुरू - Amar Ujala</title><link>https://n/3</link><pubDate>Tue, 15 Dec 2026 06:00:00 GMT</pubDate><source url="u">Amar Ujala</source></item>
+</channel></rss>`;
+  const out = processFeed(parseItems(xml), q, ctx);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].city, "gorakhpur");
+  assert.equal(out[1].city, "kanpur");
+});
+
 test("discoveries are never leads", () => {
   const q = { cityId: "agra", signal: "discoveries", lang: "en" };
   const xml = NEWS_XML.replace("Old story about a new store in Agra", "Food festival at new cafe street in Agra").replace("Mon, 01 Jun 2026", "Mon, 14 Dec 2026");
@@ -66,11 +80,13 @@ test("sector matching: word boundaries and Hindi", () => {
   assert.equal(classifySector("Royal Enfield dealership opens", s), "Automobile");
 });
 
-test("detectCity picks the earliest city and ignores the statewide bucket", () => {
+test("detectCity picks the earliest city", () => {
   const c = compileCities(config.cities);
   assert.equal(detectCity("Varanasi brand opens outlet in Lucknow", c), "banaras");
   assert.equal(detectCity("वाराणसी में नया कैफे", c), "banaras");
   assert.equal(detectCity("Uttar Pradesh gets a new mall", c), null);
+  assert.equal(detectCity("गोरखपुर में मेला, कानपुर के पहलवान भी पहुंचे", c), "gorakhpur");
+  assert.equal(detectCity("New mall opens in Greater Noida", c), "noida");
 });
 
 test("dedupe collapses the same story and prefers the openings tag", () => {
@@ -101,9 +117,9 @@ test("applyArchive prunes ids older than 30 days", () => {
   assert.deepEqual(Object.keys(archive.ids), ["fresh"]);
 });
 
-test("buildQueries: 6 places x 2 signals x 2 languages, with when: window", () => {
+test("buildQueries: every city x 2 signals x 2 languages, with when: window", () => {
   const qs = buildQueries(config);
-  assert.equal(qs.length, 24);
+  assert.equal(qs.length, config.cities.length * 4);
   const u = decodeURIComponent(qs[0].url);
   assert.match(u, /when:7d/);
   assert.match(u, /Lucknow/);
