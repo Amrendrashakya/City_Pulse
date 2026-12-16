@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { parseItems, parseTrends, decodeEntities, cleanTitle } from "../lib/rss.mjs";
 import { compileCities, compileSectors, makeMatcher, classifySector, detectCity } from "../lib/classify.mjs";
-import { applyArchive, buildQueries, dedupe, processFeed, itemId } from "../lib/pipeline.mjs";
+import { applyArchive, buildDirectQueries, buildQueries, dedupe, makeSignalMatchers, processFeed, itemId } from "../lib/pipeline.mjs";
 import { renderHtml, safeJson } from "../lib/render.mjs";
 
 const config = JSON.parse(await readFile(new URL("../config.json", import.meta.url), "utf8"));
@@ -12,6 +12,7 @@ const ctx = {
   sectors: compileSectors(config.sectors),
   excludeRe: makeMatcher(config.exclude),
   requireCityInTitle: true,
+  signalMatchers: makeSignalMatchers(config.signals),
   cutoffMs: Date.parse("2026-12-01T00:00:00Z"),
 };
 
@@ -119,7 +120,10 @@ test("applyArchive prunes ids older than 30 days", () => {
 
 test("buildQueries: every city x 2 signals x 2 languages, with when: window", () => {
   const qs = buildQueries(config);
-  assert.equal(qs.length, config.cities.length * 4);
+  assert.equal(qs.length, config.cities.length * Object.keys(config.signals).length * 2);
+  const retail = qs.find((q) => q.label.includes("Store & brand launches"));
+  assert.equal(retail.signal, "openings", "the retail batch counts as openings");
+  assert.match(decodeURIComponent(retail.url), /"flagship store"/);
   const u = decodeURIComponent(qs[0].url);
   assert.match(u, /when:7d/);
   assert.match(u, /Lucknow/);
@@ -146,4 +150,62 @@ test("renderHtml embeds data safely (no script break-out)", async () => {
   });
   assert.equal(html.split("</script>").length - 1, 2, "only the two real script tags close");
   assert.match(html, /noindex/);
+});
+
+test("outlet feeds: signal comes from the headline, city feed is trusted for its city", () => {
+  const [toiLucknow] = buildDirectQueries(config).filter((f) => f.label === "Times of India Lucknow");
+  assert.equal(toiLucknow.local, true);
+  assert.equal(toiLucknow.sourceLabel, "Times of India");
+  const xml = `<rss><channel>
+<item><title>Zudio opens new store at Phoenix Palassio</title><link>https://toi/1</link><pubDate>Tue, 15 Dec 2026 06:00:00 +0530</pubDate></item>
+<item><title>Heritage walk to showcase old Lucknow lanes</title><link>https://toi/2</link><pubDate>Tue, 15 Dec 2026 06:00:00 +0530</pubDate></item>
+<item><title>Traffic diversion planned for Sunday</title><link>https://toi/3</link><pubDate>Tue, 15 Dec 2026 06:00:00 +0530</pubDate></item>
+</channel></rss>`;
+  const out = processFeed(parseItems(xml), toiLucknow, ctx);
+  assert.equal(out.length, 2, "the traffic story is neither an opening nor a discovery");
+  assert.equal(out[0].signal, "openings");
+  assert.equal(out[0].city, "lucknow", "no city in the headline, so the feed's city applies");
+  assert.equal(out[0].source, "Times of India");
+  assert.equal(out[0].sector, "Retail & Fashion");
+  assert.equal(out[0].lead, true);
+  assert.equal(out[1].signal, "discoveries");
+});
+
+test("statewide outlet feed still needs a city in the headline", () => {
+  const [ujala] = buildDirectQueries(config).filter((f) => f.label === "Amar Ujala (UP)");
+  assert.equal(ujala.local, false);
+  const xml = `<rss><channel>
+<item><title>नया शोरूम का उद्घाटन हुआ</title><link>https://a/1</link><pubDate>Tue, 15 Dec 2026 06:00:00 +0530</pubDate></item>
+<item><title>कानपुर में नया शोरूम का उद्घाटन</title><link>https://a/2</link><pubDate>Tue, 15 Dec 2026 06:00:00 +0530</pubDate></item>
+</channel></rss>`;
+  const out = processFeed(parseItems(xml), ujala, ctx);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].city, "kanpur");
+});
+
+test("dedupe prefers an outlet's own link over a Google News redirect", () => {
+  const base = { title: "Same Story", published: "2026-12-14T00:00:00.000Z", source: "x", signal: "openings" };
+  const id = itemId(base.title);
+  const out = dedupe([
+    { ...base, id, link: "https://news.google.com/rss/articles/X" },
+    { ...base, id, link: "https://www.amarujala.com/story" },
+  ]);
+  assert.equal(out[0].link, "https://www.amarujala.com/story");
+});
+
+test("retail sector now catches outlets and franchises", () => {
+  const s = compileSectors(config.sectors);
+  assert.equal(classifySector("Biba opens franchise outlet", s), "Retail & Fashion");
+  assert.equal(classifySector("नई फ्रेंचाइजी का शुभारंभ", s), "Retail & Fashion");
+});
+
+test("every city-specific outlet feed points at a known city; Amar Ujala covers all 15", () => {
+  const ids = new Set(config.cities.map((c) => c.id));
+  for (const f of config.directFeeds) {
+    assert.ok(f.url.startsWith("https://"), f.label);
+    if (f.city) assert.ok(ids.has(f.city), `${f.label}: unknown city ${f.city}`);
+  }
+  const au = config.directFeeds.filter((f) => f.source === "Amar Ujala" && f.city);
+  assert.equal(new Set(au.map((f) => f.city)).size, config.cities.length);
+  assert.equal(buildDirectQueries(config).find((q) => q.label === "Amar Ujala Lucknow").sourceLabel, "Amar Ujala");
 });

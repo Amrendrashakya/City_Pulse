@@ -7,8 +7,20 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { fetchText, parseItems, parseTrends, sleep } from "./lib/rss.mjs";
 import { compileCities, compileSectors, makeMatcher } from "./lib/classify.mjs";
-import { applyArchive, buildQueries, dedupe, processFeed } from "./lib/pipeline.mjs";
+import {
+  applyArchive,
+  buildDirectQueries,
+  buildOutletQueries,
+  buildQueries,
+  buildSectionQueries,
+  dedupe,
+  makeSignalMatchers,
+  processFeed,
+} from "./lib/pipeline.mjs";
 import { fetchYouTube } from "./lib/youtube.mjs";
+import { clusterItems } from "./lib/cluster.mjs";
+import { fetchSection } from "./lib/sections.mjs";
+import { detectSignal } from "./lib/pipeline.mjs";
 import { renderHtml } from "./lib/render.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -45,13 +57,25 @@ const ctx = {
   sectors: compileSectors(config.sectors),
   excludeRe: makeMatcher(config.exclude),
   requireCityInTitle: config.requireCityInTitle !== false,
+  signalMatchers: makeSignalMatchers(config.signals),
   cutoffMs: now.getTime() - config.windowDays * 86400000,
 };
-const queries = buildQueries(config);
+// Google News searches, plus the outlets' own feeds where they publish one.
+const queries = [
+  ...buildQueries(config),
+  ...buildOutletQueries(config),
+  ...buildDirectQueries(config),
+  ...buildSectionQueries(config),
+];
 const failed = [];
 
 const results = await pool(queries, 4, async (q) => {
   try {
+    if (q.kind === "section") {
+      // Pre-filter on the headline so only promising stories cost an extra request.
+      const keep = (title) => Boolean(detectSignal(title, ctx.signalMatchers));
+      return processFeed(await fetchSection(q.section, { keep }), q, ctx);
+    }
     return processFeed(parseItems(await fetchText(q.url)), q, ctx);
   } catch (err) {
     failed.push(`${q.label} (${err.message})`);
@@ -65,7 +89,7 @@ if (feedsOk === 0) {
   console.error(failed.slice(0, 3).join("\n"));
   process.exit(1);
 }
-const items = dedupe(results.flat());
+const exact = dedupe(results.flat());
 
 // --- 2. Google Trends (best effort) ------------------------------------------
 const trends = [];
@@ -101,7 +125,11 @@ try {
 } catch {
   /* first run */
 }
-const { archive: nextArchive, isFirstRun } = applyArchive(items, archive, today);
+const { archive: nextArchive, isFirstRun } = applyArchive(exact, archive, today);
+
+// --- 4b. One card per story: merge the same story reported by several outlets.
+const items = clusterItems(exact, config.cluster);
+const mergedAway = exact.length - items.length;
 
 // --- 5. Write output ---------------------------------------------------------
 const data = {
@@ -132,6 +160,6 @@ await writeFile(archivePath, JSON.stringify(nextArchive));
 
 const leads = items.filter((i) => i.lead).length;
 console.log(
-  `${items.length} stories (${leads} leads), ${trends.length} trending searches, ` +
+  `${items.length} stories (${leads} leads; ${mergedAway} duplicates merged), ${trends.length} trending searches, ` +
     `${youtube.length} videos. ${feedsOk}/${queries.length} searches ok. -> docs/index.html`,
 );

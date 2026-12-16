@@ -25,6 +25,12 @@
       "en": ["new store", "showroom", "outlet", "grand opening", "flagship store", "new restaurant", "new cafe", "opens", "inaugurates", "launches"],
       "hi": ["उद्घाटन", "शुभारंभ", "नया शोरूम", "नया आउटलेट", "नया रेस्टोरेंट", "लॉन्च"]
     },
+    "retail": {
+      "label": "Store & brand launches",
+      "kind": "openings",
+      "en": ["store launch", "new showroom", "flagship store", "now open", "new outlet", "new branch", "brand launch", "franchise", "pop-up store", "first store", "second store", "unveils", "inaugurates showroom"],
+      "hi": ["नया स्टोर", "नई शाखा", "शोरूम का शुभारंभ", "आउटलेट का उद्घाटन", "फ्रेंचाइजी", "ब्रांड लॉन्च", "पहला स्टोर", "फ्लैगशिप", "नई ब्रांच"]
+    },
     "discoveries": {
       "label": "Discoveries & events",
       "en": ["food festival", "heritage walk", "new park", "hidden gem", "pop-up", "exhibition", "street food", "food trail", "cultural fest", "mela", "tourist spot"],
@@ -40,9 +46,54 @@
     { "name": "Health & Wellness", "words": ["hospital", "clinic", "diagnostic", "dental", "gym", "salon", "spa", "wellness", "pharmacy", "fitness", "अस्पताल", "क्लिनिक", "जिम", "सैलून", "स्पा"] },
     { "name": "Education", "words": ["school", "college", "university", "coaching", "institute", "campus", "academy", "स्कूल", "कॉलेज", "विश्वविद्यालय", "कोचिंग", "संस्थान"] },
     { "name": "Electronics & Tech", "words": ["electronics", "mobile", "smartphone", "laptop", "appliance", "इलेक्ट्रॉनिक्स", "मोबाइल"] },
-    { "name": "Retail & Fashion", "words": ["store", "showroom", "boutique", "fashion", "apparel", "clothing", "mall", "supermarket", "lifestyle", "footwear", "shoes", "शोरूम", "स्टोर", "बुटीक", "मॉल", "फैशन"] }
+    { "name": "Retail & Fashion", "words": ["store", "showroom", "boutique", "fashion", "apparel", "clothing", "mall", "supermarket", "hypermarket", "lifestyle", "footwear", "shoes", "outlet", "franchise", "shop", "mart", "retail", "शोरूम", "स्टोर", "बुटीक", "मॉल", "फैशन", "आउटलेट", "फ्रेंचाइजी", "दुकान"] }
   ],
   "exclude": ["arrested", "murder*", "killed", "dies", "dead", "death", "rape*", "accident", "robbery", "loot*", "FIR", "bypoll", "election*", "गिरफ्तार", "हत्या", "मौत", "हादसा", "दुष्कर्म", "लूट", "चुनाव"],
+  "outletSearches": {
+    "outlets": [
+      { "name": "Dainik Bhaskar", "site": "bhaskar.com", "lang": "hi" },
+      { "name": "Dainik Jagran", "site": "jagran.com", "lang": "hi" },
+      { "name": "Amar Ujala", "site": "amarujala.com", "lang": "hi" },
+      { "name": "Live Hindustan", "site": "livehindustan.com", "lang": "hi" },
+      { "name": "Navbharat Times", "site": "navbharattimes.indiatimes.com", "lang": "hi" },
+      { "name": "Patrika", "site": "patrika.com", "lang": "hi" },
+      { "name": "Hindustan Times", "site": "hindustantimes.com", "lang": "en" },
+      { "name": "Times of India", "site": "timesofindia.indiatimes.com", "lang": "en" }
+    ]
+  },
+  "cluster": {
+    "threshold": 0.5,
+    "strongThreshold": 0.7,
+    "windowHours": 72,
+    "preferredOutlets": ["Dainik Bhaskar", "Amar Ujala", "Jagran", "Hindustan", "Times of India", "Navbharat Times", "Patrika"]
+  },
+  "sectionPages": [],
+  "directFeeds": [
+    { "label": "Amar Ujala (UP)", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/uttar-pradesh.xml", "lang": "hi" },
+    { "label": "Amar Ujala Lucknow", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/lucknow.xml", "city": "lucknow", "lang": "hi" },
+    { "label": "Amar Ujala Kanpur", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/kanpur.xml", "city": "kanpur", "lang": "hi" },
+    { "label": "Amar Ujala Varanasi", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/varanasi.xml", "city": "banaras", "lang": "hi" },
+    { "label": "Amar Ujala Prayagraj", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/allahabad.xml", "city": "prayagraj", "lang": "hi" },
+    { "label": "Amar Ujala Agra", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/agra.xml", "city": "agra", "lang": "hi" },
+    { "label": "Amar Ujala Gorakhpur", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/gorakhpur.xml", "city": "gorakhpur", "lang": "hi" },
+    { "label": "Amar Ujala Noida", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/noida.xml", "city": "noida", "lang": "hi" },
+    { "label": "Amar Ujala Ghaziabad", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/ghaziabad.xml", "city": "ghaziabad", "lang": "hi" },
+    { "label": "Amar Ujala Meerut", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/meerut.xml", "city": "meerut", "lang": "hi" },
+    { "label": "Amar Ujala Bareilly", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/bareilly.xml", "city": "bareilly", "lang": "hi" },
+    { "label": "Amar Ujala Aligarh", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/aligarh.xml", "city": "aligarh", "lang": "hi" },
+    { "label": "Amar Ujala Mathura", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/mathura.xml", "city": "mathura", "lang": "hi" },
+    { "label": "Amar Ujala Ayodhya", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/ayodhya.xml", "city": "ayodhya", "lang": "hi" },
+    { "label": "Amar Ujala Jhansi", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/jhansi.xml", "city": "jhansi", "lang": "hi" },
+    { "label": "Amar Ujala Moradabad", "source": "Amar Ujala", "url": "https://www.amarujala.com/rss/moradabad.xml", "city": "moradabad", "lang": "hi" },
+    { "label": "Times of India Lucknow", "source": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128819658.cms", "city": "lucknow", "lang": "en" },
+    { "label": "Times of India Kanpur", "source": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/3947067.cms", "city": "kanpur", "lang": "en" },
+    { "label": "Times of India Prayagraj", "source": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/3947060.cms", "city": "prayagraj", "lang": "en" },
+    { "label": "Times of India Varanasi", "source": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/3947071.cms", "city": "banaras", "lang": "en" },
+    { "label": "Times of India Noida", "source": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeeds/8021716.cms", "city": "noida", "lang": "en" },
+    { "label": "Hind Bhaskar (UP)", "source": "Hind Bhaskar", "url": "https://hindbhaskar.in/rss/category/Uttar-Pradesh", "lang": "hi" },
+    { "label": "Hind Bhaskar Prayagraj", "source": "Hind Bhaskar", "url": "https://hindbhaskar.in/rss/category/prayaagaraaj", "city": "prayagraj", "lang": "hi" },
+    { "label": "Bharat Mata Times (UP)", "source": "Bharat Mata Times", "url": "https://bharatmatatimes.com/rss/category/Uttar-Pradesh-news", "lang": "hi" }
+  ],
   "trends": [
     { "geo": "IN-UP", "label": "Uttar Pradesh" },
     { "geo": "IN", "label": "India" }
