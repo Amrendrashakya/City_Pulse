@@ -57,6 +57,25 @@ node digest.mjs        # builds docs/index.html
 4. **Section pages** (`sectionPages`, empty until you add some): reads an outlet's own "Uttar Pradesh" or city page. See below.
 5. **Google Trends** and, with a key, **YouTube**.
 
+## Business tab
+
+Two views:
+
+- **UP Business**: every story from the last 7 days whose headline names UP or one of its cities and is about money: investments and MoUs, plants and expansion, funding and startups, results and IPOs, deals, real estate and infra, or policy. A summary strip at the top adds up the rupee amounts in the headlines (biggest announcements, by city, by category). Investments, plants, funding, deals and real estate stories are tagged as client leads and also show in the Client leads tab.
+- **Market Pulse**: national business news from the last 2 days. It keeps the 20 stories carried by the most outlets, so the biggest stories rise to the top. Trading tips ("stocks to buy", targets, F&O) and foreign-market stories are left out.
+
+Sources:
+- Google News searches, one per outlet: Business Standard, Mint, Business Today, BusinessLine, Economic Times and Moneycontrol. Plus one English and one Hindi search across all outlets.
+- The outlets' own feeds: ET Markets, ET Economy, Business Standard latest, Mint companies and Moneycontrol latest. BusinessLine and Business Today have no confirmed feed, so they come in through Google searches only (`marketSearch` in `config.json`).
+
+Everything is under `business` in `config.json`: outlets, feeds, keywords, categories (checked in order, first match wins), which categories count as leads, extra blocked words, and the Market Pulse window and cap. Set `"enabled": false` to switch off the whole tab, or `marketPulse.enabled` to switch off only Market Pulse.
+
+Limits:
+- Amounts come from headlines only. Rupee amounts in crore, lakh crore, lakh and Hindi करोड़/हजार करोड़ are understood. Dollar amounts are not counted.
+- Totals can double-count when two differently worded headlines report the same deal.
+- Paywalled stories still appear: the page shows only the headline and links to the outlet.
+- Company names are not pulled out of headlines yet; read them from the card.
+
 ## Keeping the noise out
 
 - **The headline has to say it.** A story is kept only if its headline contains an opening or discovery keyword (from `signals` in `config.json`). Google matches keywords anywhere in an article, so without this, crime and accident stories that merely mention a launch slip through. Set `requireKeywordInTitle` to `false` to loosen it.

@@ -804,5 +804,369 @@
       "{city} food",
       "{city} new cafe opening"
     ]
+  },
+  "business": {
+    "enabled": true,
+    "outlets": [
+      {
+        "name": "Business Standard",
+        "site": "business-standard.com"
+      },
+      {
+        "name": "Mint",
+        "site": "livemint.com"
+      },
+      {
+        "name": "Business Today",
+        "site": "businesstoday.in",
+        "marketSearch": true
+      },
+      {
+        "name": "BusinessLine",
+        "site": "thehindubusinessline.com",
+        "marketSearch": true
+      },
+      {
+        "name": "Economic Times",
+        "site": "economictimes.indiatimes.com"
+      },
+      {
+        "name": "Moneycontrol",
+        "site": "moneycontrol.com"
+      }
+    ],
+    "feeds": [
+      {
+        "label": "ET Markets",
+        "source": "Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+      },
+      {
+        "label": "ET Economy",
+        "source": "Economic Times",
+        "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"
+      },
+      {
+        "label": "Business Standard latest",
+        "source": "Business Standard",
+        "url": "https://www.business-standard.com/rss/latest.rss"
+      },
+      {
+        "label": "Mint companies",
+        "source": "Mint",
+        "url": "https://www.livemint.com/rss/companies"
+      },
+      {
+        "label": "Moneycontrol latest",
+        "source": "Moneycontrol",
+        "url": "https://www.moneycontrol.com/rss/latestnews.xml"
+      }
+    ],
+    "searches": {
+      "up": {
+        "en": [
+          "Uttar Pradesh",
+          "UP govt",
+          "Invest UP",
+          "Lucknow",
+          "Kanpur",
+          "Noida",
+          "Greater Noida",
+          "Ghaziabad",
+          "Varanasi",
+          "Prayagraj",
+          "Agra",
+          "Jewar"
+        ],
+        "hi": [
+          "उत्तर प्रदेश",
+          "यूपी",
+          "लखनऊ",
+          "कानपुर",
+          "नोएडा",
+          "वाराणसी",
+          "प्रयागराज",
+          "आगरा"
+        ]
+      },
+      "keywords": {
+        "en": [
+          "investment",
+          "MoU",
+          "crore",
+          "plant",
+          "factory",
+          "expansion",
+          "funding",
+          "IPO",
+          "project",
+          "unit"
+        ],
+        "hi": [
+          "निवेश",
+          "एमओयू",
+          "करोड़ का निवेश",
+          "प्लांट",
+          "फैक्ट्री",
+          "यूनिट"
+        ]
+      },
+      "market": {
+        "en": [
+          "Sensex",
+          "Nifty",
+          "RBI",
+          "GDP",
+          "IPO",
+          "inflation",
+          "results",
+          "rupee",
+          "FPI"
+        ]
+      }
+    },
+    "upWords": [
+      "Uttar Pradesh",
+      "Invest UP",
+      "UPEIDA",
+      "YEIDA",
+      "GIDA",
+      "UPSIDA",
+      "Noida Authority",
+      "Jewar",
+      "Yogi",
+      "उत्तर प्रदेश",
+      "योगी",
+      "इन्वेस्ट यूपी",
+      "यीडा",
+      "यमुना प्राधिकरण"
+    ],
+    "categories": [
+      {
+        "name": "Markets & economy",
+        "nationalOnly": true,
+        "words": [
+          "Sensex",
+          "Nifty",
+          "RBI",
+          "repo",
+          "inflation",
+          "GDP",
+          "rupee",
+          "FPI",
+          "FII",
+          "stocks",
+          "shares",
+          "market",
+          "markets",
+          "bond*",
+          "gold",
+          "crude",
+          "economy",
+          "exports",
+          "imports",
+          "सेंसेक्स",
+          "निफ्टी",
+          "शेयर बाजार"
+        ]
+      },
+      {
+        "name": "Funding & startups",
+        "words": [
+          "funding",
+          "Series A",
+          "Series B",
+          "Series C",
+          "seed round",
+          "startup*",
+          "start-up*",
+          "unicorn",
+          "valuation",
+          "venture capital",
+          "स्टार्टअप",
+          "फंडिंग",
+          "raises Rs",
+          "raises ₹",
+          "raises $",
+          "raises USD",
+          "seed funding",
+          "pre-Series A"
+        ]
+      },
+      {
+        "name": "Results & IPOs",
+        "words": [
+          "IPO*",
+          "DRHP",
+          "listing*",
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "quarterly",
+          "results",
+          "net profit",
+          "profit",
+          "revenue",
+          "earnings",
+          "आईपीओ",
+          "मुनाफ",
+          "तिमाही"
+        ]
+      },
+      {
+        "name": "Deals & M&A",
+        "words": [
+          "acquire*",
+          "acquisition*",
+          "merger*",
+          "stake",
+          "buyout",
+          "takeover",
+          "joint venture",
+          "JV",
+          "अधिग्रहण",
+          "हिस्सेदारी"
+        ]
+      },
+      {
+        "name": "Investments & MoUs",
+        "words": [
+          "invest",
+          "investing",
+          "investment",
+          "MoU",
+          "MoUs",
+          "Invest UP",
+          "GIS",
+          "groundbreaking",
+          "ground breaking",
+          "निवेश",
+          "एमओयू",
+          "करार",
+          "ग्राउंड ब्रेकिंग",
+          "investors summit",
+          "investor summit"
+        ]
+      },
+      {
+        "name": "Plants & expansion",
+        "words": [
+          "plant",
+          "factory",
+          "factories",
+          "unit",
+          "facility",
+          "facilities",
+          "manufacturing",
+          "expansion",
+          "expand*",
+          "capacity",
+          "sets up",
+          "set up",
+          "production",
+          "प्लांट",
+          "फैक्ट्री",
+          "कारखान",
+          "यूनिट",
+          "इकाई",
+          "उत्पादन"
+        ]
+      },
+      {
+        "name": "Real estate & infra",
+        "words": [
+          "township",
+          "real estate",
+          "realty",
+          "housing",
+          "land allot*",
+          "land parcel",
+          "industrial park",
+          "logistics park",
+          "data centre",
+          "data center",
+          "expressway",
+          "airport",
+          "metro",
+          "YEIDA",
+          "टाउनशिप",
+          "रियल एस्टेट",
+          "एक्सप्रेसवे",
+          "औद्योगिक"
+        ]
+      },
+      {
+        "name": "Policy & govt",
+        "words": [
+          "policy",
+          "subsidy",
+          "subsidies",
+          "incentive*",
+          "cabinet",
+          "budget",
+          "GST",
+          "PLI",
+          "tax",
+          "नीति",
+          "सब्सिडी",
+          "कैबिनेट",
+          "बजट",
+          "जीएसटी"
+        ]
+      }
+    ],
+    "leadCategories": [
+      "Funding & startups",
+      "Investments & MoUs",
+      "Plants & expansion",
+      "Real estate & infra",
+      "Deals & M&A"
+    ],
+    "allowFromExclude": [
+      "rally"
+    ],
+    "exclude": [
+      "land mafia",
+      "encroach*",
+      "fraud*",
+      "scam*",
+      "raid*",
+      "ED",
+      "CBI",
+      "SEBI bars",
+      "penalty",
+      "fined",
+      "horoscope",
+      "astrology"
+    ],
+    "marketPulse": {
+      "enabled": true,
+      "windowDays": 2,
+      "max": 20,
+      "exclude": [
+        "stocks to buy",
+        "stock picks",
+        "stock to buy",
+        "buy or sell",
+        "target price",
+        "share price today",
+        "price today",
+        "technical",
+        "F&O",
+        "options",
+        "trading strategy",
+        "live updates",
+        "live blog",
+        "Wall Street",
+        "Nasdaq",
+        "Dow Jones",
+        "S&P 500",
+        "Bitcoin",
+        "crypto*",
+        "Pakistan",
+        "horoscope"
+      ]
+    }
   }
 }

@@ -54,3 +54,16 @@ main { padding: 22px 0 10px; }
 .trendlist a { color: var(--accent); font-size: 13px; text-decoration: none; }
 .hint { color: var(--soft); padding: 24px 0; }
 footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 18px 0 40px; color: var(--soft); font-size: 12px; }
+
+.sep { color: var(--line); padding: 0 2px; }
+.b.amt { background: var(--lead); color: #fff; font-weight: 700; }
+.ins { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+.stats { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 12px; }
+.stat strong { display: block; font: 600 26px Georgia, serif; }
+.stat span { color: var(--soft); font-size: 13px; }
+.inscols { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.inscols h4 { margin: 6px 0; color: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.inscols ol { margin: 0; padding-left: 18px; font-size: 14px; }
+.inscols li { margin: 4px 0; }
+.inscols a { color: inherit; }
+.fine { color: var(--soft); font-size: 12px; margin: 8px 0 12px; }
