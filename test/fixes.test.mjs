@@ -110,3 +110,27 @@ test("trends: UP-linked first, other states and noise dropped", () => {
   assert.deepEqual(out.map((t) => [t.query, t.relevant]), [["पिता", true], ["kanpur metro", true], ["धुरंधर", false]]);
   assert.equal(out[0].city, "banaras");
 });
+
+test("English headlines spelling Hindi words (Netra Chikitsalaya) merge with Hindi ones", () => {
+  const story = [
+    mk("PM Modi Inaugurates Sadguru Netra Chikitsalaya in Varanasi, Highlights UP's Healthcare", "PM India"),
+    mk("PM Modi inaugurates Sadguru Netra Chikitsalaya in Varanasi", "DD India"),
+    mk("मोदी ने वाराणसी में सद्गुरु नेत्र चिकित्सालय का उद्घाटन किया: कहा- पूर्वांचल के मरीजों को लाभ", "Bhaskar"),
+    mk("पीएम मोदी ने वाराणसी में सद्गुरु नेत्र चिकित्सालय का किया लोकार्पण", "Jagran"),
+    mk("पीएम मोदी ने वाराणसी में सद्गुरु नेत्र चिकित्सालय का किया शुभारंभ", "Lokmat"),
+  ];
+  const out = clusterItems([...story, ...filler], config.cluster);
+  assert.equal(out.find((o) => o.clusterSize > 1)?.clusterSize, story.length);
+});
+
+test("national business stories with similar wording stay apart", () => {
+  const b = (t) => ({ ...mk(t, "Mint", "india"), signal: "business" });
+  const items = [
+    b("Acko files draft papers for ₹1,250 crore IPO, plans fresh share issue"),
+    b("Pernod Ricard India confidentially files IPO papers; likely to raise $1 billion"),
+    b("Sky Gold to invest up to ₹153 crore in subsidiary Prithvi Gems and Jewellery"),
+    b("Groww to invest up to Rs 100 crore in GIFT City subsidiary"),
+    b("Akasa Air plans to order more aircraft, IPO by 2030"),
+  ];
+  assert.equal(clusterItems(items, config.cluster).length, items.length);
+});
