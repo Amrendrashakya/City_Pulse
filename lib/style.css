@@ -67,3 +67,4 @@ footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 18px 0 40
 .inscols li { margin: 4px 0; }
 .inscols a { color: inherit; }
 .fine { color: var(--soft); font-size: 12px; margin: 8px 0 12px; }
+details summary { cursor: pointer; color: var(--soft); font-size: 13px; margin: 14px 0 8px; }

@@ -57,6 +57,12 @@ node digest.mjs        # builds docs/index.html
 4. **Section pages** (`sectionPages`, empty until you add some): reads an outlet's own "Uttar Pradesh" or city page. See below.
 5. **Google Trends** and, with a key, **YouTube**.
 
+## Fewer wrong tags, fewer duplicate cards, cleaner trends
+
+- **Blocked topics** now also cover incidents and raids (gas leaks, fake-goods factories, "भंडाफोड़", "छापा"), sports (IPL, cricket, captain, match) and political statements ("बयान", "पलटवार"). Local sports tournaments are dropped too. If you want them back as events, remove "cricket", "क्रिकेट" and "मैच" from `exclude`.
+- **One card per story, across languages.** Hindi and English headlines are matched on a sound-alike form of each word (सद्गुरु and Sadguru both become "sdgr") plus a small dictionary of common words (नेत्र = eye, अस्पताल = hospital). A big story's own words no longer count as "common": a word used in only one or two cities counts as story-specific, however many outlets used it. On the 22 Dec digest this merged 17 cards about the Varanasi eye hospital into one. Cross-language matching uses a stricter bar (`crossThreshold`, `crossRare` under `cluster`).
+- **Trends** show only searches that name a UP city or place, or whose paired news story does. Other searches trending in Uttar Pradesh sit behind a toggle. India-wide searches with no UP link, searches in other states' scripts, match-ups ("X vs Y") and blocked topics are left out. Extra place words are under `trendsFilter.extraWords`.
+
 ## Business tab
 
 Two views:

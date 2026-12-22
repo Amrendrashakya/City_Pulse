@@ -22,6 +22,7 @@ import { clusterItems } from "./lib/cluster.mjs";
 import { fetchSection } from "./lib/sections.mjs";
 import { detectSignal } from "./lib/pipeline.mjs";
 import { renderHtml } from "./lib/render.mjs";
+import { compileTrendsFilter, filterTrends } from "./lib/trends.mjs";
 import {
   buildBusinessQueries,
   buildInsights,
@@ -123,11 +124,20 @@ for (const t of config.trends) {
       const key = row.query.toLowerCase();
       if (seenTrend.has(key)) continue; // statewide terms win over national ones
       seenTrend.add(key);
-      trends.push({ ...row, geoLabel: t.label });
+      trends.push({ ...row, geo: t.geo, geoLabel: t.label });
     }
   } catch (err) {
     trendErrors.push(`${t.label}: ${err.message}`);
   }
+}
+
+// Keep searches tied to UP; drop other states' and blocked topics.
+const rawTrendCount = trends.length;
+{
+  const tctx = compileTrendsFilter(config, ctx.cities, compileBusiness(config, ctx.cities).upRe);
+  const kept = filterTrends(trends, tctx);
+  trends.length = 0;
+  trends.push(...kept);
 }
 
 // --- 3. YouTube (only if a key is set) ---------------------------------------
@@ -191,6 +201,7 @@ const data = {
     failed,
     youtubeEnabled: Boolean(ytKey),
     trendsError: trendErrors.join("; "),
+    trendsDropped: rawTrendCount - trends.length,
   },
 };
 

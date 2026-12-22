@@ -559,7 +559,43 @@
     "सुप्रीम कोर्ट",
     "अदालत",
     "crashed into",
-    "crashes into"
+    "crashes into",
+    "leak",
+    "leaks",
+    "gas leak",
+    "busted",
+    "counterfeit",
+    "fake",
+    "raid",
+    "raids",
+    "sealed",
+    "रिसाव",
+    "नकली",
+    "भंडाफोड़",
+    "छापा",
+    "छापेमारी",
+    "सील",
+    "अफरा-तफरी",
+    "विस्फोट",
+    "धमाका",
+    "IPL",
+    "cricket",
+    "captain",
+    "Super Giants",
+    "LSG",
+    "T20",
+    "ODI",
+    "Ranji",
+    "आईपीएल",
+    "क्रिकेट",
+    "कप्तान",
+    "मैच",
+    "बयान",
+    "पलटवार",
+    "निशाना",
+    "statement",
+    "slams",
+    "attacks"
   ],
   "outletSearches": {
     "outlets": [
@@ -1138,7 +1174,9 @@
       "penalty",
       "fined",
       "horoscope",
-      "astrology"
+      "astrology",
+      "प्लांट लवर",
+      "plant lovers"
     ],
     "marketPulse": {
       "enabled": true,
@@ -1168,5 +1206,26 @@
         "horoscope"
       ]
     }
+  },
+  "trendsFilter": {
+    "note": "A trending search counts as UP-relevant when it, or the news story Google pairs with it, names a UP city or place. Searches in other Indian scripts and blocked words (crime, politics, sports) are dropped. India-wide searches that are not UP-relevant are dropped; Uttar Pradesh ones are kept under 'Other searches trending in UP'.",
+    "extraWords": [
+      "Kashi",
+      "Banaras",
+      "Purvanchal",
+      "Awadh",
+      "Bundelkhand",
+      "काशी",
+      "बनारस",
+      "पूर्वांचल",
+      "अवध",
+      "बुंदेलखंड"
+    ],
+    "exclude": [
+      "vs",
+      "NBA",
+      "live score",
+      "live"
+    ]
   }
 }
